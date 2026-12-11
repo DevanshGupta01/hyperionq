@@ -1,1187 +1,555 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hyperion Quantum Systems - Deep Quantum Computing</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #0066ff;
-            --primary-foreground: #ffffff;
-            --background: #000000;
-            --foreground: #f5f5f5;
-            --card: #1a1a1a;
-            --card-foreground: #f5f5f5;
-            --border: #333333;
-            --muted: #a0a0a0;
-            --radius: 6px;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-            background-color: var(--background);
-            color: var(--foreground);
-            line-height: 1.6;
-        }
-
-        .container {
-            width: 100%;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 1rem;
-            padding-right: 1rem;
-            max-width: 1280px;
-        }
-
-        @media (min-width: 640px) {
-            .container {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .container {
-                padding-left: 2rem;
-                padding-right: 2rem;
-            }
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 50;
-            background-color: var(--background);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 64px;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: var(--foreground);
-            font-weight: bold;
-            font-size: 1.125rem;
-            letter-spacing: -0.02em;
-        }
-
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            background-color: var(--primary);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .logo-icon::after {
-            content: '';
-            width: 16px;
-            height: 16px;
-            border: 2px solid white;
-            border-radius: 50%;
-        }
-
-        .nav-links {
-            display: none;
-            gap: 2rem;
-            align-items: center;
-        }
-
-        @media (min-width: 768px) {
-            .nav-links {
-                display: flex;
-            }
-        }
-
-        .nav-links a {
-            color: #a0a0a0;
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            transition: color 150ms ease-out;
-            cursor: pointer;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .nav-cta {
-            display: none;
-        }
-
-        @media (min-width: 768px) {
-            .nav-cta {
-                display: block;
-            }
-        }
-
-        .btn-primary {
-            padding: 0.5rem 1rem;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: var(--radius);
-            font-weight: 600;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 150ms ease-out;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-primary:hover {
-            background-color: #0052cc;
-            box-shadow: 0 0 20px rgba(0, 102, 255, 0.5);
-        }
-
-        .btn-secondary {
-            padding: 0.75rem 1.5rem;
-            background-color: transparent;
-            color: #a0a0a0;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-weight: 600;
-            font-size: 0.875rem;
-            cursor: pointer;
-            transition: all 150ms ease-out;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .menu-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 32px;
-            height: 32px;
-            background: none;
-            border: none;
-            color: #a0a0a0;
-            cursor: pointer;
-            font-size: 1.5rem;
-        }
-
-        @media (min-width: 768px) {
-            .menu-toggle {
-                display: none;
-            }
-        }
-
-        /* Sections */
-        section {
-            padding: 5rem 1rem;
-        }
-
-        .hero {
-            padding-top: 8rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            opacity: 0.3;
-            background: url('https://d2xsxph8kpxj0f.cloudfront.net/310519663035914165/SF9cBDzx7prokyFUMyyc3q/quantum-hero-2K3H5qCyG72TbrbU5eMVKJ.webp');
-            background-size: cover;
-            background-position: center;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.5), rgba(0,0,0,0.7), rgba(0,0,0,1));
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 10;
-            max-width: 42rem;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 0.25rem 0.75rem;
-            background-color: rgba(0, 102, 255, 0.2);
-            border: 1px solid rgba(0, 102, 255, 0.5);
-            border-radius: var(--radius);
-            color: #60a5fa;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.05em;
-            margin-bottom: 2rem;
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            font-weight: bold;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.25rem;
-            }
-        }
-
-        h1 .highlight {
-            color: var(--primary);
-        }
-
-        h2 {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-
-        h3 {
-            font-size: 1.25rem;
-            font-weight: bold;
-            margin-bottom: 0.75rem;
-        }
-
-        p {
-            color: #a0a0a0;
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            max-width: 28rem;
-            margin-bottom: 2rem;
-        }
-
-        .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 4rem;
-        }
-
-        @media (min-width: 640px) {
-            .button-group {
-                flex-direction: row;
-            }
-        }
-
-        .metrics {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            padding-top: 3rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .metric {
-            text-align: left;
-        }
-
-        .metric-value {
-            font-size: 1.875rem;
-            font-weight: bold;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .metric-label {
-            font-size: 0.875rem;
-            color: #a0a0a0;
-        }
-
-        /* Features Section */
-        .features {
-            background: linear-gradient(to bottom, var(--background), #0a0a0a);
-        }
-
-        .section-title {
-            margin-bottom: 3rem;
-        }
-
-        .section-title h2 {
-            margin-bottom: 1rem;
-        }
-
-        .title-underline {
-            width: 3rem;
-            height: 4px;
-            background-color: var(--primary);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 5rem;
-        }
-
-        .feature-card {
-            padding: 2rem;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            transition: all 200ms ease-out;
-        }
-
-        .feature-card:hover {
-            border-color: rgba(0, 102, 255, 0.5);
-        }
-
-        .feature-icon {
-            width: 48px;
-            height: 48px;
-            background-color: rgba(0, 102, 255, 0.2);
-            border-radius: var(--radius);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .feature-card:hover .feature-icon {
-            background-color: rgba(0, 102, 255, 0.3);
-        }
-
-        .feature-card h3 {
-            margin-bottom: 0.75rem;
-        }
-
-        .feature-card p {
-            font-size: 0.875rem;
-        }
-
-        /* Technology Section */
-        .technology {
-            background: linear-gradient(to bottom, #0a0a0a, var(--background));
-        }
-
-        .tech-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-
-        @media (min-width: 768px) {
-            .tech-grid {
-                grid-template-columns: 1fr 1fr;
-                align-items: center;
-            }
-        }
-
-        .tech-list {
-            list-style: none;
-        }
-
-        .tech-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 1rem;
-            color: #a0a0a0;
-        }
-
-        .tech-list li::before {
-            content: '';
-            width: 6px;
-            height: 6px;
-            background-color: var(--primary);
-            border-radius: 50%;
-            margin-top: 0.5rem;
-            flex-shrink: 0;
-        }
-
-        .tech-specs {
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 2rem;
-        }
-
-        .spec-item {
-            border-left: 4px solid var(--primary);
-            padding-left: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .spec-label {
-            font-weight: 600;
-            color: #60a5fa;
-            font-size: 0.875rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .spec-value {
-            font-size: 1.875rem;
-            font-weight: bold;
-        }
-
-        /* Roadmap Section */
-        .roadmap {
-            background: linear-gradient(to bottom, var(--background), #0a0a0a);
-        }
-
-        .timeline {
-            position: relative;
-            padding: 2rem 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 1.5rem;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: linear-gradient(to bottom, var(--primary), var(--primary), #333333);
-        }
-
-        @media (min-width: 768px) {
-            .timeline::before {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 3rem;
-            margin-left: 5rem;
-        }
-
-        @media (min-width: 768px) {
-            .timeline-item {
-                margin-left: 0;
-                padding-right: 50%;
-                text-align: right;
-            }
-
-            .timeline-item:nth-child(even) {
-                padding-right: 0;
-                padding-left: 50%;
-                text-align: left;
-            }
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -3.5rem;
-            top: 0;
-            width: 48px;
-            height: 48px;
-            background-color: var(--background);
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--primary);
-        }
-
-        @media (min-width: 768px) {
-            .timeline-dot {
-                left: 50%;
-                transform: translateX(-50%);
-            }
-        }
-
-        .timeline-content {
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            transition: all 200ms ease-out;
-        }
-
-        .timeline-content:hover {
-            border-color: rgba(0, 102, 255, 0.5);
-        }
-
-        .timeline-phase {
-            color: var(--primary);
-            font-weight: 600;
-            font-size: 0.875rem;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-content h3 {
-            margin-bottom: 1rem;
-        }
-
-        .timeline-content ul {
-            list-style: none;
-            font-size: 0.875rem;
-        }
-
-        .timeline-content li {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-            color: #a0a0a0;
-        }
-
-        .timeline-content li::before {
-            content: '';
-            width: 4px;
-            height: 4px;
-            background-color: var(--primary);
-            border-radius: 50%;
-            margin-top: 0.35rem;
-            flex-shrink: 0;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: linear-gradient(to bottom, #0a0a0a, var(--background));
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-
-        .contact-card {
-            padding: 2rem;
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-        }
-
-        .contact-icon {
-            width: 48px;
-            height: 48px;
-            background-color: rgba(0, 102, 255, 0.2);
-            border-radius: var(--radius);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-
-        .contact-card h3 {
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-card p {
-            font-size: 0.875rem;
-        }
-
-        .contact-card a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        .contact-card a:hover {
-            text-decoration: underline;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: var(--card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            color: var(--foreground);
-            font-family: inherit;
-            transition: border-color 150ms ease-out;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .form-group textarea {
-            resize: none;
-            min-height: 150px;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 3rem 1rem;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section li {
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-section a {
-            color: #a0a0a0;
-            text-decoration: none;
-            font-size: 0.875rem;
-            transition: color 150ms ease-out;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border);
-            padding-top: 2rem;
-            text-align: center;
-            color: #666666;
-            font-size: 0.875rem;
-        }
-
-        /* CTA Sections */
-        .cta-section {
-            background: linear-gradient(to right, rgba(0, 102, 255, 0.1), transparent);
-            padding: 3rem 1rem;
-            text-align: center;
-        }
-
-        .cta-section h2 {
-            margin-bottom: 1.5rem;
-        }
-
-        .cta-section p {
-            font-size: 1.125rem;
-            max-width: 32rem;
-            margin: 0 auto 2rem;
-        }
-
-        /* Utility */
-        .max-w-5xl {
-            max-width: 64rem;
-        }
-
-        .mx-auto {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mt-4 {
-            margin-top: 1rem;
-        }
-
-        .mb-4 {
-            margin-bottom: 1rem;
-        }
-
-        .gap-2 {
-            gap: 0.5rem;
-        }
-
-        .gap-4 {
-            gap: 1rem;
-        }
-
-        .flex {
-            display: flex;
-        }
-
-        .flex-col {
-            flex-direction: column;
-        }
-
-        .items-center {
-            align-items: center;
-        }
-
-        .justify-center {
-            justify-content: center;
-        }
-
-        .grid {
-            display: grid;
-        }
-
-        .grid-cols-3 {
-            grid-template-columns: repeat(3, 1fr);
-        }
-
-        @media (max-width: 768px) {
-            .grid-cols-3 {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            animation: fadeIn 0.6s ease-out;
-        }
-
-        .btn-primary:active {
-            transform: scale(0.97);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyperion Quantum Systems — Seeing the ground ahead</title>
+<meta name="description" content="Hyperion Quantum Systems builds FM-EMQPS: quantum-enhanced photonic sensing that gives tunnel boring machines a measured view of the ground ahead.">
+<meta property="og:title" content="Hyperion Quantum Systems">
+<meta property="og:description" content="Quantum-enhanced photonic sensing for underground intelligence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%237CF3D4' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F4B860'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#07090d; --bg2:#0d1117; --card:#11161e; --line:#1f2732;
+  --ink:#e8ecf1; --mute:#8b96a5; --dim:#5b6573;
+  --cyan:#7cf3d4; --amber:#f4b860; --violet:#9b8cff;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+
+/* background strata */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(900px 500px at 85% -10%,rgba(124,243,212,.10),transparent 60%),
+   radial-gradient(700px 500px at -10% 110%,rgba(244,184,96,.07),transparent 60%),
+   repeating-linear-gradient(180deg,transparent 0 79px,rgba(255,255,255,.025) 79px 80px)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,13,.72);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:.02em}
+.brand small{display:block;font:500 10px var(--mono);letter-spacing:.2em;color:var(--mute)}
+.links{display:flex;gap:4px;list-style:none}
+.links a{text-decoration:none;color:var(--mute);font-size:14px;padding:8px 14px;border-radius:999px;transition:.2s}
+.links a:hover{color:var(--ink)}
+.links a[aria-current="page"]{color:var(--bg);background:var(--cyan)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:42px;height:42px;font-size:18px;cursor:pointer}
+@media(max-width:860px){
+  .burger{display:block}
+  .links{position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--line);padding:12px 24px 20px;display:none}
+  .links.open{display:flex}
+}
+
+/* pages */
+.page{display:none;animation:rise .5s ease both}
+.page.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:clamp(44px,7vw,92px)}
+h2{font-size:clamp(32px,4.4vw,54px);margin:14px 0 20px}
+h3{font-size:24px;margin-bottom:10px}
+em{font-style:italic;color:var(--cyan)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px}
+p+p{margin-top:14px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);transition:.2s;cursor:pointer;background:none;color:var(--ink);font-family:inherit}
+.btn.primary{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary:hover{box-shadow:0 10px 40px -10px var(--cyan)}
+
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.25s}
+.card:hover{border-color:#2f3a48}
+.card p{color:var(--mute);font-size:15px}
+.num{font:500 13px var(--mono);color:var(--amber);margin-bottom:14px;display:block}
+
+/* hero */
+.hero{min-height:calc(100vh - 68px);display:grid;align-items:center;position:relative;padding:60px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr}}
+.hero h1 .l2{display:block;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.scan{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,#0b1016,#0a0c10)}
+.sweep{transform-origin:70px 210px;animation:sweep 5s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{opacity:.9;r:4}100%{opacity:0;r:22}}
+
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(13,17,23,.6)}
+.strip .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0}
+.stat{padding:34px 24px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font:400 42px var(--serif);color:var(--ink)}
+.stat span{color:var(--mute);font-size:14px}
+
+.quote{border-left:2px solid var(--amber);padding:6px 0 6px 24px;font:italic 400 clamp(22px,2.6vw,30px)/1.35 var(--serif);max-width:860px}
+
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:40px}
+@media(max-width:860px){.chain{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.chain{grid-template-columns:1fr}}
+.stage{padding:28px 24px;border:1px solid var(--line);margin:-1px 0 0 -1px;background:var(--card);position:relative}
+.stage .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(124,243,212,.08);border:1px solid rgba(124,243,212,.25);margin-bottom:18px}
+.stage p{color:var(--mute);font-size:14.5px}
+.stage .why{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink)}
+
+.note{display:flex;gap:14px;padding:20px 22px;border:1px solid rgba(244,184,96,.3);background:rgba(244,184,96,.05);border-radius:14px;font-size:14.5px;color:#d9cbb5}
+.note b{color:var(--amber)}
+
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.chart svg{width:100%;height:auto;display:block}
+.cap{font-size:12.5px;color:var(--dim);margin-top:10px}
+
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+td:first-child{color:var(--ink);font-weight:500}
+td{color:var(--mute)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.hl{background:rgba(124,243,212,.05)}
+.hl td{color:var(--cyan)}
+.yes{color:var(--cyan)}.no{color:var(--dim)}
+
+/* loop */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
+@media(max-width:760px){.loop{grid-template-columns:1fr 1fr}}
+.loop div{padding:22px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.loop b{font:400 24px var(--serif);display:block;margin-bottom:6px}
+.loop span{color:var(--mute);font-size:14px}
+.levers{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.levers span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:14px;color:var(--mute)}
+
+/* scenario timeline */
+.scenario{position:relative;padding-left:28px;border-left:1px solid var(--line)}
+.scenario li{list-style:none;position:relative;padding:0 0 26px}
+.scenario li::before{content:"";position:absolute;left:-34px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.scenario li.warn::before{border-color:var(--amber);background:var(--amber)}
+.scenario small{font:500 11px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+
+/* form */
+form{display:grid;gap:16px}
+label{font-size:13px;color:var(--mute);display:grid;gap:8px}
+input,textarea,select{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);font:inherit;font-size:15px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
+textarea{min-height:140px;resize:vertical}
+
+footer{border-top:1px solid var(--line);padding:48px 0;color:var(--dim);font-size:14px}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+footer a{color:var(--mute);text-decoration:none;margin-left:20px}
+footer a:hover{color:var(--ink)}
+
+.page-head{padding-top:100px;padding-bottom:40px}
+/* mobile */
+@media(max-width:640px){
+  body{font-size:15px}
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  .page-head{padding-top:56px;padding-bottom:16px}
+  .hero{min-height:auto;padding:40px 0 56px}
+  .hero-grid{gap:32px}
+  .cta .btn{flex:1 1 100%;justify-content:center}
+  .card{padding:22px;border-radius:14px}
+  .g2,.g3{grid-template-columns:1fr}
+  .strip .grid{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 16px;border-bottom:1px solid var(--line)}
+  .stat:nth-child(2n){border-right:0}
+  .stat b{font-size:30px}
+  .stat span{font-size:13px}
+  .quote{padding-left:16px}
+  .loop{grid-template-columns:1fr}
+  th,td{padding:12px;font-size:13.5px}
+  .tbl table{min-width:640px}
+  .tbl::after{content:"Scroll sideways →";display:block;padding:8px 12px;font:500 11px var(--mono);color:var(--dim)}
+  form.card{padding:22px!important}
+  input,textarea,select{font-size:16px}
+  footer .row{flex-direction:column;align-items:flex-start}
+  footer a{margin:0 18px 0 0}
+  .links a{padding:12px 14px;font-size:16px}
+}
+
+.sp{height:28px}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="container">
-            <div class="nav-content">
-                <a href="#home" class="logo">
-                    <div class="logo-icon"></div>
-                    <span>Hyperion</span>
-                </a>
-                <div class="nav-links">
-                    <a onclick="scrollToSection('home')">Home</a>
-                    <a onclick="scrollToSection('technology')">Technology</a>
-                    <a onclick="scrollToSection('roadmap')">Roadmap</a>
-                    <a onclick="scrollToSection('contact')">Contact</a>
-                </div>
-                <div class="nav-cta">
-                    <a href="#contact" class="btn-primary">Get Started</a>
-                </div>
-                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-            </div>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#home" class="brand" aria-label="Hyperion Quantum Systems, home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#7cf3d4" stroke-width="2"/><circle cx="16" cy="16" r="7" fill="none" stroke="#7cf3d4" stroke-opacity=".4" stroke-width="1.5"/><circle cx="16" cy="16" r="3" fill="#f4b860"/></svg>
+      <span>Hyperion<small>QUANTUM SYSTEMS</small></span>
+    </a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu" onclick="toggleMenu(this)">☰</button>
+    <ul class="links" id="menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#tbm">TBM Module</a></li>
+      <li><a href="#applications">Applications</a></li>
+            <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div class="page" id="page-home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="mono">FM-EMQPS · Underground intelligence</p>
+        <h1 style="margin-top:22px">See the ground<span class="l2"><em>before</em> you cut it.</span></h1>
+        <p class="lead" style="margin-top:26px">Every tunnel, mine and metro line starts with a guess about what lies below. Hyperion turns weak electromagnetic echoes into light, cleans them on a photonic chip, and gives boring machines a measured view of the ground ahead.</p>
+        <div class="cta">
+          <a href="#tbm" class="btn primary">Explore the TBM module →</a>
+          <a href="#technology" class="btn">How it works</a>
         </div>
-    </nav>
+      </div>
+      <svg class="scan" viewBox="0 0 520 420" role="img" aria-label="Illustration: a sensor sweeping ahead of a tunnel face, detecting a water pocket and a fault">
+        <defs>
+          <linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#7cf3d4" stop-opacity=".45"/><stop offset="1" stop-color="#7cf3d4" stop-opacity="0"/></linearGradient>
+          <pattern id="rock" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24L24 0" stroke="#ffffff" stroke-opacity=".035"/></pattern>
+        </defs>
+        <rect width="520" height="420" fill="url(#rock)"/>
+        <path d="M0 120 C120 100 260 140 520 110" stroke="#2a3340" fill="none"/>
+        <path d="M0 300 C160 320 300 280 520 310" stroke="#2a3340" fill="none"/>
+        <path d="M330 40 L400 400" stroke="#f4b860" stroke-opacity=".5" stroke-dasharray="5 6"/>
+        <text x="398" y="60" fill="#f4b860" font-family="monospace" font-size="11" opacity=".8">FAULT ~30 m</text>
+        <ellipse cx="270" cy="180" rx="34" ry="20" fill="#9b8cff" fill-opacity=".18" stroke="#9b8cff" stroke-opacity=".7"/>
+        <text x="236" y="150" fill="#9b8cff" font-family="monospace" font-size="11">WATER ~22 m</text>
+        <rect x="0" y="180" width="70" height="60" rx="4" fill="#161d27" stroke="#2f3a48"/>
+        <circle cx="70" cy="210" r="30" fill="none" stroke="#7cf3d4" stroke-opacity=".5" stroke-dasharray="3 4"/>
+        <g class="sweep"><path d="M70 210 L480 150 L480 270 Z" fill="url(#beam)"/></g>
+        <circle cx="270" cy="180" r="4" fill="#9b8cff" class="pulse"/>
+        <text x="16" y="400" fill="#5b6573" font-family="monospace" font-size="10">ILLUSTRATIVE · NOT MEASURED DATA</text>
+      </svg>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container max-w-5xl">
-            <div class="hero-content fade-in">
-                <div class="badge">QUANTUM COMPUTING</div>
-                <h1>Unlocking the Power of <span class="highlight">Quantum</span></h1>
-                <p>Hyperion Quantum Systems is pioneering the deep quantum domain, delivering breakthrough quantum computing solutions that solve humanity's most complex challenges.</p>
-                <div class="button-group">
-                    <a href="#contact" class="btn-primary">Get Started →</a>
-                    <a href="#technology" class="btn-secondary">Learn More</a>
-                </div>
-                <div class="metrics">
-                    <div class="metric">
-                        <div class="metric-value">100+</div>
-                        <div class="metric-label">Quantum Qubits</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value">99.9%</div>
-                        <div class="metric-label">Gate Fidelity</div>
-                    </div>
-                    <div class="metric">
-                        <div class="metric-value">24/7</div>
-                        <div class="metric-label">Cloud Access</div>
-                    </div>
-                </div>
-            </div>
+  <div class="strip">
+    <div class="wrap grid">
+      <div class="stat"><b>4-stage</b><span>signal chain from echo to AI-ready 3D image</span></div>
+      <div class="stat"><b>305–360</b><span>TBMs India is projected to need by 2046*</span></div>
+      <div class="stat"><b>~15 dB</b><span>lower noise floor targeted in our range model</span></div>
+      <div class="stat"><b>Continuous</b><span>sensing during advance, no stop-and-probe</span></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="mono">The problem</p>
+      <h2>The ground ahead is the blind spot.</h2>
+      <div class="grid g2" style="margin-top:40px;align-items:start">
+        <p class="lead">Electromagnetic methods such as ground-penetrating radar lose signal to absorption and scatter. Echoes from deep or complex ground sink below the receiver's noise floor, so fractures, thin water pockets and narrow veins go unseen.</p>
+        <div class="grid" style="gap:14px">
+          <div class="card"><span class="num">01</span><h3>Machines stall</h3><p>Unexpected shear zones, water inflow or voids at the face stop TBMs and damage tooling.</p></div>
+          <div class="card"><span class="num">02</span><h3>Resources misjudged</h3><p>Narrow veins missed by standard logging distort mineral asset valuation.</p></div>
+          <div class="card"><span class="num">03</span><h3>Hidden hazards</h3><p>Voids behind linings, flooded shafts and buried structures remain undetected.</p></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Features Section -->
-    <section class="features">
-        <div class="container max-w-5xl">
-            <div class="section-title">
-                <h2>Core Capabilities</h2>
-                <div class="title-underline"></div>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">⚙️</div>
-                    <h3>Advanced Quantum Architecture</h3>
-                    <p>State-of-the-art quantum processors with unprecedented qubit counts and error correction capabilities.</p>
-                </div>
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">⚡</div>
-                    <h3>Cloud-First Platform</h3>
-                    <p>Access quantum computing power from anywhere. Deploy algorithms instantly without infrastructure overhead.</p>
-                </div>
-                <div class="feature-card fade-in">
-                    <div class="feature-icon">📊</div>
-                    <h3>Enterprise-Grade Performance</h3>
-                    <p>Optimized for production workloads with 99.9% uptime SLA and dedicated support.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="quote">Uncertainty about the ground — not engineering capability — keeps many mountain and urban projects on slower, riskier methods.</p>
+    </div>
+  </section>
 
-    <!-- CTA Section 1 -->
-    <section class="cta-section">
-        <div class="container max-w-5xl mx-auto">
-            <h2>Ready to Explore Quantum?</h2>
-            <p>Join leading enterprises leveraging quantum computing to solve complex optimization, simulation, and machine learning problems.</p>
-            <a href="#contact" class="btn-primary">Start Your Journey →</a>
-        </div>
-    </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">The approach</p>
+      <h2>Move the echo into light.</h2>
+      <div class="grid g3" style="margin-top:36px">
+        <div class="card"><h3>Lower noise floor</h3><p>Optical-domain reception pulls weaker echoes out of the noise than a conventional electronic receiver can.</p></div>
+        <div class="card"><h3>Sharper contrast</h3><p>Programmable photonic filtering rejects clutter from steel shields, segments and rebar.</p></div>
+        <div class="card"><h3>Cleaner data for AI</h3><p>High-fidelity signals feed inversion models and the machine's digital twin, ring by ring.</p></div>
+      </div>
+      <div class="cta"><a href="#technology" class="btn primary">See the technology →</a></div>
+      <p class="cap" style="margin-top:40px">* Sector projection from the “Tunnelling India's Future” keynote (2026). All performance figures on this site are design targets or illustrations, not field measurements.</p>
+    </div>
+  </section>
+</div>
 
-    <!-- Technology Section -->
-    <section id="technology" class="technology">
-        <div class="container max-w-5xl">
-            <div class="section-title">
-                <h2>Quantum Systems Architecture</h2>
-                <div class="title-underline"></div>
-            </div>
+<!-- ================= TECHNOLOGY ================= -->
+<div class="page" id="page-technology">
+  <div class="wrap page-head">
+    <p class="mono">Technology</p>
+    <h1>FM-EMQPS</h1>
+    <p class="lead" style="margin-top:20px">Frequency-Modulated Electromagnetic sensing with Quantum Photonics Systems: one integrated chain from a faint ground echo to a three-dimensional picture of the subsurface.</p>
+  </div>
 
-            <div class="tech-grid">
-                <div>
-                    <h3>Superconducting Qubits</h3>
-                    <p>Our quantum processors utilize advanced superconducting qubit technology, achieving unprecedented coherence times and gate fidelities. Each qubit is precisely engineered and calibrated for optimal performance.</p>
-                    <ul class="tech-list">
-                        <li>100+ qubits per processor</li>
-                        <li>99.9% two-qubit gate fidelity</li>
-                        <li>Microsecond-scale coherence times</li>
-                        <li>Active error correction</li>
-                    </ul>
-                </div>
-                <div class="tech-specs">
-                    <div class="spec-item">
-                        <div class="spec-label">Qubit Count</div>
-                        <p class="spec-value">100+</p>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-label">Gate Fidelity</div>
-                        <p class="spec-value">99.9%</p>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-label">Coherence Time</div>
-                        <p class="spec-value">&gt;100µs</p>
-                    </div>
-                    <div class="spec-item">
-                        <div class="spec-label">Uptime SLA</div>
-                        <p class="spec-value">99.9%</p>
-                    </div>
-                </div>
-            </div>
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <p class="mono">Signal chain</p>
+      <div class="chain">
+        <div class="stage"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7cf3d4" stroke-width="1.6" aria-hidden="true"><path d="M2 12c2-6 4 6 6 0s4 6 6 0 4 6 6 0"/></svg></div>
+          <span class="num">STAGE 01</span><h3>FM-EM transmission</h3><p>A phase-stable, continuously frequency-modulated electromagnetic signal is sent into the ground.</p><p class="why">Wide bandwidth for fine range resolution; phase stability preserves information in weak returns.</p></div>
+        <div class="stage"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7cf3d4" stroke-width="1.6" aria-hidden="true"><path d="M3 12h6M15 12h6"/><rect x="9" y="7" width="6" height="10" rx="1"/></svg></div>
+          <span class="num">STAGE 02</span><h3>EOM up-conversion</h3><p>Weak reflections pass through an ultra-low-noise electro-optic modulator onto an optical carrier.</p><p class="why">In the optical domain, noise can be far lower than in an electronic receiver.</p></div>
+        <div class="stage"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7cf3d4" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h6l3 6h7M4 15h4"/></svg></div>
+          <span class="num">STAGE 03</span><h3>PIC filtering</h3><p>A photonic integrated circuit isolates geological backscatter from noise and clutter.</p><p class="why">Compact, programmable filtering that rejects strong reflections from steel.</p></div>
+        <div class="stage"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7cf3d4" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></div>
+          <span class="num">STAGE 04</span><h3>State reconstruction</h3><p>Algorithms turn the clean signal into a 3D model of interfaces, layers and anomalies.</p><p class="why">Structured data for AI-based predictive geological modelling.</p></div>
+      </div>
+    </div>
+  </section>
 
-            <div style="margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 3rem;">
-                <h3>System Architecture</h3>
-                <div style="display: grid; gap: 1.5rem; margin-top: 1.5rem;">
-                    <div style="padding: 1.5rem; background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; gap: 1rem;">
-                        <div style="width: 48px; height: 48px; background-color: rgba(0, 102, 255, 0.2); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary); font-weight: bold;">1</div>
-                        <div>
-                            <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Quantum Processing Unit</h4>
-                            <p style="font-size: 0.875rem;">The core quantum processor with superconducting qubits operating at cryogenic temperatures. Includes active cooling and electromagnetic shielding for optimal performance.</p>
-                        </div>
-                    </div>
-                    <div style="padding: 1.5rem; background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; gap: 1rem;">
-                        <div style="width: 48px; height: 48px; background-color: rgba(0, 102, 255, 0.2); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary); font-weight: bold;">2</div>
-                        <div>
-                            <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Control Electronics</h4>
-                            <p style="font-size: 0.875rem;">Precision microwave control systems that orchestrate qubit operations with nanosecond timing. Includes real-time feedback and error detection.</p>
-                        </div>
-                    </div>
-                    <div style="padding: 1.5rem; background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; gap: 1rem;">
-                        <div style="width: 48px; height: 48px; background-color: rgba(0, 102, 255, 0.2); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary); font-weight: bold;">3</div>
-                        <div>
-                            <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Quantum Compiler</h4>
-                            <p style="font-size: 0.875rem;">Optimized compiler that translates high-level quantum algorithms into native gate sequences. Includes circuit optimization and error mitigation strategies.</p>
-                        </div>
-                    </div>
-                    <div style="padding: 1.5rem; background-color: var(--card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; gap: 1rem;">
-                        <div style="width: 48px; height: 48px; background-color: rgba(0, 102, 255, 0.2); border-radius: var(--radius); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--primary); font-weight: bold;">4</div>
-                        <div>
-                            <h4 style="font-weight: 600; margin-bottom: 0.5rem;">Cloud API</h4>
-                            <p style="font-size: 0.875rem;">RESTful API for job submission, monitoring, and result retrieval. Supports multiple programming languages and quantum frameworks.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section style="padding-top:0">
+    <div class="wrap grid g2" style="align-items:center;gap:48px">
+      <div>
+        <p class="mono">Why photonics</p>
+        <h2>Lower floor, longer usable range.</h2>
+        <p style="color:var(--mute)">Echo strength falls with range. Usable range ends where the echo meets the receiver noise floor. Converting the signal to light lowers that floor, and fibre links stay clean even inside the electrically noisy body of a TBM.</p>
+        <p style="color:var(--mute)">In our illustrative model, a 15 dB lower floor extends usable range from about <b style="color:var(--ink)">28 m</b> to <b style="color:var(--cyan)">37 m</b>.</p>
+      </div>
+      <figure class="chart">
+        <svg viewBox="0 0 520 320" role="img" aria-label="Chart: echo strength falling with range. Conventional noise floor crossed at 28 metres, photonic floor crossed at 37 metres.">
+          <g stroke="#1f2732"><line x1="60" y1="30" x2="60" y2="270"/><line x1="60" y1="270" x2="500" y2="270"/>
+            <line x1="60" y1="210" x2="500" y2="210" stroke-dasharray="2 4"/><line x1="60" y1="150" x2="500" y2="150" stroke-dasharray="2 4"/><line x1="60" y1="90" x2="500" y2="90" stroke-dasharray="2 4"/></g>
+          <g fill="#5b6573" font-family="monospace" font-size="11">
+            <text x="60" y="290" text-anchor="middle">0</text><text x="170" y="290" text-anchor="middle">10</text><text x="280" y="290" text-anchor="middle">20</text><text x="390" y="290" text-anchor="middle">30</text><text x="500" y="290" text-anchor="middle">40</text>
+            <text x="280" y="312" text-anchor="middle">Range (m)</text>
+            <text x="20" y="150" transform="rotate(-90 20 150)" text-anchor="middle">Echo strength (dB, relative)</text>
+          </g>
+          <!-- echo: y = 40 + 5.5*range_px/11 ... line from (60,40) slope -->
+          <path d="M60 40 L500 270" stroke="#e8ecf1" stroke-width="2" fill="none"/>
+          <line x1="60" y1="186" x2="500" y2="186" stroke="#f4b860" stroke-width="1.5"/>
+          <line x1="60" y1="238" x2="500" y2="238" stroke="#7cf3d4" stroke-width="1.5"/>
+          <text x="70" y="180" fill="#f4b860" font-family="monospace" font-size="11">conventional floor</text>
+          <text x="70" y="254" fill="#7cf3d4" font-family="monospace" font-size="11">photonic floor (−15 dB)</text>
+          <circle cx="368" cy="186" r="5" fill="#f4b860"/><circle cx="467" cy="238" r="5" fill="#7cf3d4"/>
+          <text x="380" y="176" fill="#f4b860" font-family="monospace" font-size="11" text-anchor="middle">28 m</text>
+          <text x="488" y="228" fill="#7cf3d4" font-family="monospace" font-size="11" text-anchor="middle">37 m</text>
+          <text x="120" y="58" fill="#e8ecf1" font-family="monospace" font-size="11">echo</text>
+        </svg>
+        <figcaption class="cap">Illustrative simulation, not measured data. Assumes a 15 dB lower floor and a fixed decay rate.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <!-- Roadmap Section -->
-    <section id="roadmap" class="roadmap">
-        <div class="container max-w-5xl">
-            <div class="section-title">
-                <h2>Development Timeline</h2>
-                <div class="title-underline"></div>
-            </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">Where quantum fits</p>
+      <h2>A staged, evidence-led path.</h2>
+      <div class="grid g2" style="margin-top:30px">
+        <div class="card"><span class="num">PHASE 1</span><h3>Microwave photonics</h3><p>Proven microwave-photonic signal generation, low-noise optical reception and radio-over-fibre transport. This is the foundation the first products stand on.</p></div>
+        <div class="card"><span class="num">PHASE 2</span><h3>Quantum-enhanced detection</h3><p>Squeezed-light and related quantum resources are added as an upgrade once the technology and the evidence mature in real, lossy ground.</p></div>
+      </div>
+      <div class="sp"></div>
+      <div class="note"><span aria-hidden="true">◆</span><div><b>Honest framing.</b> The gain is measured in decibels, not orders of magnitude. Ground attenuation still sets the physical limit. We claim extended usable range and sharper contrast — not the elimination of the depth–resolution trade-off.</div></div>
+    </div>
+  </section>
+</div>
 
-            <div class="timeline">
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot">Q1</div>
-                    <div class="timeline-content">
-                        <div class="timeline-phase">Q1 2026</div>
-                        <h3>Foundation Launch</h3>
-                        <ul>
-                            <li>100-qubit quantum processor</li>
-                            <li>Cloud API v1.0</li>
-                            <li>Basic error correction</li>
-                        </ul>
-                    </div>
-                </div>
+<!-- ================= TBM ================= -->
+<div class="page" id="page-tbm">
+  <div class="wrap page-head">
+    <p class="mono">First product</p>
+    <h1>The TBM forward-sensing module</h1>
+    <p class="lead" style="margin-top:20px">A module that supplements the machine's ground-penetrating radar, looks ahead of the cutterhead while it keeps boring, and gives the digital twin a continuous, measured view of the ground it is about to cut.</p>
+  </div>
 
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot">Q2</div>
-                    <div class="timeline-content">
-                        <div class="timeline-phase">Q2 2026</div>
-                        <h3>Scaling Phase</h3>
-                        <ul>
-                            <li>200-qubit processor variant</li>
-                            <li>Advanced circuit optimization</li>
-                            <li>Enterprise support tier</li>
-                        </ul>
-                    </div>
-                </div>
+  <section style="padding-top:20px">
+    <div class="wrap grid g3">
+      <div class="card"><span class="num">SENSE</span><h3>Through the cutterhead</h3><p>Antennas behind non-metallic windows send pulses ahead. Echoes are converted to light and carried by fibre, immune to the machine's electrical noise.</p></div>
+      <div class="card"><span class="num">FILTER</span><h3>Clutter rejected on-chip</h3><p>PIC filtering separates ground echoes from steel shield, segment and rebar reflections — a forward map of faults, water and cavities with range and confidence.</p></div>
+      <div class="card"><span class="num">MONITOR</span><h3>Fibre health layer</h3><p>Fibre Bragg gratings and distributed fibre sensors on the shield and segments report strain, vibration and temperature continuously.</p></div>
+    </div>
+  </section>
 
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot">Q3</div>
-                    <div class="timeline-content">
-                        <div class="timeline-phase">Q3 2026</div>
-                        <h3>Current</h3>
-                        <ul>
-                            <li>500-qubit system development</li>
-                            <li>Fault-tolerant architecture</li>
-                            <li>Multi-processor federation</li>
-                        </ul>
-                    </div>
-                </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">Where photonics supplements GPR</p>
+      <h2>Five upgrades to the signal path.</h2>
+      <div class="tbl" style="margin-top:30px">
+        <table>
+          <thead><tr><th>Function</th><th>Classical limitation</th><th>Photonic supplement</th></tr></thead>
+          <tbody>
+            <tr><td>Wideband signal generation</td><td>Electronic chirp sources limit bandwidth and phase stability.</td><td>Microwave-photonic generation of wideband, phase-stable chirps.</td></tr>
+            <tr><td>Weak-return reception</td><td>Deep or lossy returns fall below the electronic noise floor.</td><td>EOM up-conversion and low-noise optical detection.</td></tr>
+            <tr><td>Clutter rejection</td><td>Steel shield, segments and rebar swamp returns.</td><td>Programmable PIC filtering and wideband true-time-delay processing.</td></tr>
+            <tr><td>Data transport</td><td>Long coaxial runs pick up interference inside the TBM.</td><td>Radio-over-fibre links, immune to electrical interference.</td></tr>
+            <tr><td>Reconstruction</td><td>Standard migration imaging.</td><td>Higher-fidelity signals feed AI inversion for better 3D maps.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot">Q4</div>
-                    <div class="timeline-content">
-                        <div class="timeline-phase">Q4 2026</div>
-                        <h3>Next Generation</h3>
-                        <ul>
-                            <li>1000-qubit processor</li>
-                            <li>Full error correction</li>
-                            <li>Quantum networking protocol</li>
-                        </ul>
-                    </div>
-                </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">Digital twin &amp; control</p>
+      <h2>Predict, verify, improve — every ring.</h2>
+      <div class="loop" style="margin-top:30px">
+        <div><b>Sense</b><span>Live forward scan of the ground ahead of the face.</span></div>
+        <div><b>Compare</b><span>Measurement is checked against the digital twin.</span></div>
+        <div><b>Re-plan</b><span>Mismatches update the twin and raise alerts.</span></div>
+        <div><b>Act</b><span>The machine adjusts before it reaches the zone.</span></div>
+      </div>
+      <div class="levers" aria-label="Control levers"><span>Steering</span><span>Power draw</span><span>Tooling</span><span>Operating mode</span><span>Advance speed</span></div>
+    </div>
+  </section>
 
-                <div class="timeline-item fade-in">
-                    <div class="timeline-dot">27</div>
-                    <div class="timeline-content">
-                        <div class="timeline-phase">2027</div>
-                        <h3>Future Vision</h3>
-                        <ul>
-                            <li>Utility-scale quantum computer</li>
-                            <li>Industry-specific solutions</li>
-                            <li>Global quantum internet backbone</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <section style="padding-top:0">
+    <div class="wrap grid g2" style="gap:48px;align-items:start">
+      <div>
+        <p class="mono">Illustrative scenario</p>
+        <h2>Twenty-two metres of warning.</h2>
+        <p style="color:var(--mute)">A hypothetical drive through fractured, young Himalayan rock, included to explain the workflow — not to claim performance.</p>
+      </div>
+      <ol class="scenario">
+        <li><small>Before boring</small><p>The digital twin, built from surveys and boreholes, predicts a moderate fault zone about 30 m ahead.</p></li>
+        <li class="warn"><small>Forward scan</small><p>The module detects a stronger-than-expected anomaly with a water signature at roughly 22 m.</p></li>
+        <li><small>Twin update</small><p>The zone is flagged. The system recommends a reduced advance rate, adjusted thrust and an earlier cutter check.</p></li>
+        <li><small>Outcome</small><p>The crew adjusts minutes to hours before torque changes or water at the face would have revealed the problem.</p></li>
+      </ol>
+    </div>
+  </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container max-w-5xl">
-            <div class="section-title">
-                <h2>Get in Touch</h2>
-                <div class="title-underline"></div>
-            </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">Competitive landscape</p>
+      <h2>Continuous, automated, AI-ready.</h2>
+      <div class="tbl" style="margin-top:30px">
+        <table>
+          <thead><tr><th>Criterion</th><th>FM-EMQPS module</th><th>Conventional GPR</th><th>Seismic (TSP/TRT)</th><th>Electrical (BEAM)</th><th>Probe drilling</th></tr></thead>
+          <tbody>
+            <tr><td>Continuous during advance</td><td class="yes">Yes</td><td>Yes</td><td class="no">No</td><td>Yes</td><td class="no">No</td></tr>
+            <tr><td>Fine-scale detail</td><td class="yes">High (target)</td><td>High, short range</td><td>Low</td><td>Low</td><td>Point only</td></tr>
+            <tr><td>Range in conductive ground</td><td class="yes">Improved, still limited</td><td>Poor</td><td>Good</td><td>Moderate</td><td>Direct, short</td></tr>
+            <tr><td>Immune to TBM electrical noise</td><td class="yes">Yes</td><td>Partial</td><td>Yes</td><td>Partial</td><td>Yes</td></tr>
+            <tr><td>Water-pocket sensitivity</td><td class="yes">High</td><td>High</td><td>Medium</td><td>High</td><td>Direct</td></tr>
+            <tr><td>Automated, AI-ready data</td><td class="yes">Yes</td><td>Partial</td><td>Partial</td><td>Partial</td><td class="no">No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cap">Qualitative comparison from public literature. FM-EMQPS entries are design targets to be validated in field trials.</p>
+    </div>
+  </section>
+</div>
 
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon">✉️</div>
-                    <h3>Email</h3>
-                    <p><a href="mailto:contact@hyperionq.com">contact@hyperionq.com</a></p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">📞</div>
-                    <h3>Phone</h3>
-                    <p><a href="tel:+1-555-0123">+1 (555) 0123</a></p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">📍</div>
-                    <h3>Location</h3>
-                    <p>San Francisco, CA<br>United States</p>
-                </div>
-            </div>
+<!-- ================= APPLICATIONS ================= -->
+<div class="page" id="page-applications">
+  <div class="wrap page-head">
+    <p class="mono">Applications</p>
+    <h1>One sensing chain. Many grounds.</h1>
+    <p class="lead" style="margin-top:20px">Tunnelling leads. The same platform packages into every environment where knowing what lies below changes the outcome.</p>
+  </div>
 
-            <div style="max-width: 32rem;">
-                <h3 style="margin-bottom: 1.5rem;">Send us a Message</h3>
-                <form id="contactForm" onsubmit="handleFormSubmit(event)">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
-                        <div class="form-group">
-                            <label for="name">Name *</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email *</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="company">Company</label>
-                        <input type="text" id="company" name="company">
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message *</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="btn-primary">Send Message →</button>
-                </form>
-                <p style="font-size: 0.875rem; color: #666666; margin-top: 1.5rem;">We typically respond within 24 hours. For urgent matters, please call us directly.</p>
-            </div>
-        </div>
-    </section>
+  <section style="padding-top:20px">
+    <div class="wrap grid g3">
+      <div class="card"><span class="num">01 · LEAD</span><h3>Hard-rock &amp; mountain tunnelling</h3><p>Locate faults, shear zones, water-bearing ground and cavities for earlier warning and better machine selection.</p></div>
+      <div class="card"><span class="num">02</span><h3>Urban metro &amp; utilities</h3><p>Map pipes, cables, old wells and foundations ahead of excavation to avoid utility strikes and settlement claims.</p></div>
+      <div class="card"><span class="num">03</span><h3>Mining &amp; exploration</h3><p>High-resolution logging of narrow veins and structure for better ore boundaries and asset valuation.</p></div>
+      <div class="card"><span class="num">04</span><h3>Flooded or inaccessible shafts</h3><p>Remote, non-contact audits of structure and water movement before re-opening or entry.</p></div>
+      <div class="card"><span class="num">05</span><h3>Dams, rail &amp; linings</h3><p>Detect voids behind linings and micro-fissures to validate safety margins across metro and rail networks.</p></div>
+      <div class="card"><span class="num">06</span><h3>Subsurface structure detection</h3><p>Characterise the shape, volume and depth of man-made chambers against natural bedrock, for civil use.</p></div>
+    </div>
+  </section>
 
-    <!-- CTA Section 2 -->
-    <section class="cta-section">
-        <div class="container max-w-5xl mx-auto">
-            <h2>Join Us on This Journey</h2>
-            <p>Be part of the quantum revolution. Partner with Hyperion to explore the possibilities of quantum computing for your organization.</p>
-            <a href="#contact" class="btn-primary">Get in Touch</a>
-        </div>
-    </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">Value</p>
+      <h2>What better ground knowledge is worth.</h2>
+      <div class="grid g3" style="margin-top:30px">
+        <div class="card"><h3>Safety</h3><p>Earlier warning of water pockets, voids and weak zones protects crews and equipment.</p></div>
+        <div class="card"><h3>Time</h3><p>Fewer unplanned stoppages and better-planned interventions keep the drive moving.</p></div>
+        <div class="card"><h3>Cost</h3><p>Fewer cutter failures, less damage and fewer overruns from surprises at the face.</p></div>
+        <div class="card"><h3>Confidence</h3><p>Lower ground uncertainty can shift more projects from drill-and-blast to TBM.</p></div>
+        <div class="card"><h3>Data asset</h3><p>Every drive adds measured ground data that improves the models for the next project.</p></div>
+        <div class="card"><h3>Strategic</h3><p>A domestic sensing and analytics layer for TBMs that are mostly imported today.</p></div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container max-w-5xl">
-            <div class="footer-grid">
-                <div class="footer-section">
-                    <h4>Product</h4>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#technology">Technology</a></li>
-                        <li><a href="#roadmap">Roadmap</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="#">About</a></li>
-                        <li><a href="#">Blog</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Resources</h4>
-                    <ul>
-                        <li><a href="#">Documentation</a></li>
-                        <li><a href="#">API Reference</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Legal</h4>
-                    <ul>
-                        <li><a href="#">Privacy</a></li>
-                        <li><a href="#">Terms</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Hyperion Quantum Systems. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <p class="mono">Business model</p>
+      <h2>Hardware, then intelligence.</h2>
+      <div class="grid g3" style="margin-top:30px">
+        <div class="card"><span class="num">LAYER 1</span><h3>Sensing module</h3><p>Sold or leased to TBM makers and contractors.</p></div>
+        <div class="card"><span class="num">LAYER 2</span><h3>Analytics subscription</h3><p>Per-kilometre or per-block analytics and digital-twin service.</p></div>
+        <div class="card"><span class="num">LAYER 3</span><h3>Services</h3><p>Training, calibration and collaborative R&amp;D.</p></div>
+      </div>
+      <p class="cap" style="margin-top:14px">B2B only: TBM makers, contractors and infrastructure agencies.</p>
+    </div>
+  </section>
+</div>
 
-    <script>
-        function scrollToSection(sectionId) {
-            const element = document.getElementById(sectionId);
-            if (element) {
-                element.scrollIntoView({ behavior: 'smooth' });
-            }
-        }
+<!-- ================= CONTACT ================= -->
+<div class="page" id="page-contact">
+  <div class="wrap page-head">
+    <p class="mono">Contact</p>
+    <h1>Let's map what's ahead.</h1>
+    <p class="lead" style="margin-top:20px">We are looking for pilot partners: TBM makers, tunnelling contractors, and metro, rail and mining agencies.</p>
+  </div>
+  <section style="padding-top:20px">
+    <div class="wrap grid g2" style="gap:48px;align-items:start">
+      <div class="grid" style="gap:14px">
+        <div class="card"><span class="num">PILOTS</span><h3>Run a trial drive</h3><p>Share a site with ground-truth data and help us benchmark against conventional GPR.</p></div>
+        <div class="card"><span class="num">OEM</span><h3>Co-develop the module</h3><p>Integrate forward sensing into cutterhead and shield design from the start.</p></div>
+        <div class="card"><span class="num">RESEARCH</span><h3>Collaborate</h3><p>Photonics, electromagnetics, geophysics and AI inversion.</p></div>
+      </div>
+      <form class="card" onsubmit="sendMail(event)" style="padding:32px">
+        <label>Name *<input id="f-name" required autocomplete="name"></label>
+        <label>Email *<input id="f-email" type="email" required autocomplete="email"></label>
+        <label>Organisation<input id="f-org" autocomplete="organization"></label>
+        <label>Interest
+          <select id="f-int"><option>Pilot partnership</option><option>OEM integration</option><option>Research collaboration</option><option>Other</option></select>
+        </label>
+        <label>Message *<textarea id="f-msg" required></textarea></label>
+        <button class="btn primary" type="submit" style="justify-content:center">Send message →</button>
+        <p class="cap">Opens your email app with the message filled in.</p>
+      </form>
+    </div>
+  </section>
+</div>
 
-        function toggleMenu() {
-            // Mobile menu toggle functionality
-            console.log('Menu toggled');
-        }
+</main>
 
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            
-            const form = event.target;
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const message = document.getElementById('message').value;
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Hyperion Quantum Systems · Concept stage — figures are design targets, not field results.</span>
+    <span><a href="#technology">Technology</a><a href="#tbm">TBM</a><a href="#contact">Contact</a></span>
+  </div>
+</footer>
 
-            if (!name || !email || !message) {
-                alert('Please fill in all required fields');
-                return;
-            }
-
-            // Simulate form submission
-            alert('Message sent! We\'ll get back to you soon.');
-            form.reset();
-        }
-
-        // Add fade-in animation on scroll
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        });
-
-        document.querySelectorAll('.fade-in').forEach(element => {
-            element.style.opacity = '0';
-            element.style.transform = 'translateY(10px)';
-            element.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
-            observer.observe(element);
-        });
-    </script>
+<script>
+const PAGES = ['home','technology','tbm','applications','contact'];
+function route(){
+  const id = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
+  document.querySelectorAll('.links a').forEach(a => a.getAttribute('href') === '#' + id ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  document.getElementById('menu').classList.remove('open');
+  document.querySelector('.burger').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+function toggleMenu(b){
+  const open = document.getElementById('menu').classList.toggle('open');
+  b.setAttribute('aria-expanded', open);
+}
+function sendMail(e){
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const body = `${v('f-msg')}\n\n— ${v('f-name')} (${v('f-email')})${v('f-org') ? ', ' + v('f-org') : ''}`;
+  // shortcut: mailto has no backend; swap for a form service before launch
+  location.href = `mailto:contact@hyperionq.com?subject=${encodeURIComponent(v('f-int') + ' enquiry')}&body=${encodeURIComponent(body)}`;
+}
+addEventListener('hashchange', route);
+route();
+</script>
 </body>
 </html>
